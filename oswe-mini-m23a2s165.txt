@@ -1,0 +1,105 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: # Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+## Why a roadmap matters now ✅
+- The codebase is functional but has grown organically; a short roadmap turns ad‑hoc changes into coordinated, low‑risk progress.  
+- Milestones give contributors clear priorities, let work be split or sequenced, and reduce duplicate effort when contributor bandwidth is limited.
+
+---
+
+## High‑level milestone structure (3 phases)
+
+### Milestone 1 — Stabilize & Align (Foundational housekeeping)
+Purpose: Stop technical drift and make the repository predictable for contributors.
+- Key outcomes:
+  - Canonical architecture & conventions documented (state, routing, file layout).
+  - Minimal, consistent lint/type/test baseline passing (package.json, tsconfig.json, vitest.config.ts).
+  - Critical bugs fixed and CI configured to block regressions.
+- Success criteria:
+  - `main` builds + tests pass in CI; CONTRIBUTING.md updated with clear dev setup.
+  - 80% of open issues triaged and labelled.
+- Timebox: 1–3 sprints
+- Owner: Core maintainer(s)
+
+### Milestone 2 — Foundation & Quality (Developer ergonomics)
+Purpose: Make it fast and safe for contributors to add features.
+- Key outcomes:
+  - Stable state management pattern (verify state.ts) and agreed TypeScript strictness.
+  - Comprehensive unit tests for core logic (todo.test.ts) and selected components.
+  - Developer DX improvements: dev server, running tests, reproducible linting.
+- Success criteria:
+  - Test coverage threshold for core modules reached.
+  - Pull request template + required checks enforced.
+- Timebox: 2–4 sprints (can run in parallel with small feature work)
+- Owner: Maintainers + volunteers
+
+### Milestone 3 — Predictable Iteration & UX polish (Small, shippable improvements)
+Purpose: Deliver user‑facing enhancements in a predictable way while keeping quality.
+- Key outcomes:
+  - A small backlog of prioritized, well‑scoped feature/UX improvements.
+  - Release cadence and definition of done (story + tests + docs).
+  - Lightweight design tokens or component guidelines for consistent UI (`style.css`, Tailwind config).
+- Success criteria:
+  - Regular releases (e.g., fortnightly) with no regressions.
+  - Contributors can land a feature PR within a week.
+- Timebox: ongoing stable cadence
+- Owner: Release manager / rotating contributor
+
+---
+
+## How these milestones help contributors align and parallelize 🔀
+- Clear sequencing: Stabilize → improve quality → iterate on UX avoids rework (e.g., don’t add features before state contract is fixed).
+- Parallel work: while core maintainers stabilize and write tests, others can implement small UX stories that comply with the new conventions.
+- Predictability: PR gating and templates make review faster and reduce back‑and‑forth.
+
+---
+
+## Key uncertainties, dependencies, and decisions to resolve ⚠️
+- State & API contract: lock the shape in state.ts and `services/api.ts` to prevent incompatible PRs.
+- Test coverage targets and CI rules (which tests are required for merges).
+- Styling strategy and component ownership (Tailwind utility vs. component library).
+- Scope of breaking changes — what refactors require a major version.
+- Available contributor bandwidth and release frequency.
+
+---
+
+## What to defer / out of scope for now ❌
+- Large rewrites or migrating to a new framework.
+- Backend feature changes or new server APIs.
+- Major UI redesigns that need product/UX research.
+
+---
+
+## Immediate next steps (practical and low‑cost) 🔧
+1. Create 3 repo milestones named exactly: `Stabilize & Align`, `Foundation & Quality`, `Predictable Iteration`.  
+2. Open a short RFC that defines: state shape, required CI checks, and contribution workflow (1–2 pages).  
+3. Triaged issues → label by milestone + size (`good first issue`, `needs-review`) so contributors can pick work.
+
+---
+
+> This roadmap is a lightweight guide — keep milestones time‑boxed, review after each milestone, and iterate based on actual contributor availability and user feedback.

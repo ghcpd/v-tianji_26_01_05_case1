@@ -1,0 +1,142 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/main.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/App.vue)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/modules/todo/state.ts#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/store/user.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/services/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/services/fetchService.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/views/TodoList.vue#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/views/TodoList.vue#101-101), lines 101 to 124
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/modules/todo/state.ts#51-51), lines 51 to 67
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/tests/todo.test.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/router/index.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/views/Dashboard.vue#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/views/Dashboard.vue#51-51), lines 51 to 105
+
+### Why a Roadmap and Milestones Are Useful at This Point
+
+At this stage in the project's evolution, the application is functional but shows signs of organic growth: inconsistent patterns (e.g., mixed state management with Pinia for user data and reactive objects for todos, alongside dual API approaches with axios and native fetch), incomplete features (e.g., roadmap creation is planned but not implemented, while the dashboard relies on mock data), and unclear priorities (e.g., the existing ROADMAP.md lists features without sequencing or dependencies). Contributors have added features reactively, leading to potential misalignment on architecture, testing, and UI consistency.
+
+A roadmap serves as a guiding tool to:
+- **Align contributors** around shared priorities and assumptions, reducing duplication and conflicting implementations.
+- **Sequence work** to address foundational issues before adding complexity, ensuring stability.
+- **Facilitate parallel development** by defining clear boundaries and dependencies, allowing teams to work independently on milestones.
+- **Manage uncertainty** by identifying key decisions early, preventing rework.
+
+Without it, the project risks accumulating technical debt, inconsistent user experiences, and stalled progress as contributors make assumptions about direction. This roadmap is not a fixed plan but a flexible framework to adapt as the project matures, assuming limited contributors and time.
+
+### Proposed Roadmap Structure: 2-3 Phases
+
+I've organized future work into three phases, each building on the previous one. These focus on consolidation first, then completion of core features, and finally enhancements. Each phase has a clear purpose, estimated scope (assuming 1-2 contributors working part-time), and success criteria. Phases are sequenced to resolve inconsistencies before expanding, and they enable parallel work (e.g., one contributor on backend while another standardizes frontend patterns).
+
+#### Phase 1: Consolidation and Standardization (1-2 months, Focus: Stability and Alignment)
+**Purpose**: Address the organic evolution by standardizing patterns, resolving inconsistencies, and establishing a solid foundation. This phase prevents future technical debt and aligns contributors on shared practices, making subsequent development more efficient.
+
+- **Key Activities**:
+  - Unify state management: Migrate all reactive objects (e.g., todos) to Pinia stores for consistency, and define a clear pattern for store structure (e.g., actions, getters, and state interfaces).
+  - Standardize API handling: Choose one approach (e.g., consolidate on axios for all services) and implement error handling, interceptors, and mocking for development.
+  - Improve testing: Expand test coverage beyond basic unit tests (e.g., add integration tests for views and API calls) and establish a testing strategy (e.g., Vitest for units, end-to-end for critical flows).
+  - Refine UI/UX consistency: Audit and standardize component usage (e.g., decide between Element Plus and Tailwind for styling) and ensure responsive design basics.
+  - Update documentation: Enhance CONTRIBUTING.md with specific guidelines on patterns, code style, and review processes.
+
+- **How This Helps Alignment, Sequencing, and Parallel Work**:
+  - **Alignment**: Forces decisions on core patterns (e.g., "All state goes through Pinia"), reducing contributor guesswork and ensuring PRs follow consistent standards.
+  - **Sequencing**: Tackles foundational issues (e.g., API unification) before feature work, avoiding rework in later phases.
+  - **Parallel Work**: Contributors can work on separate concerns (e.g., one on state migration, another on API standardization) with clear interfaces.
+
+- **Success Criteria**: All existing features pass tests, no mixed patterns in new code, and a contributor can onboard quickly using updated docs.
+
+#### Phase 2: Core Feature Completion (2-3 months, Focus: Functionality and Integration)
+**Purpose**: Complete the planned core features from the existing ROADMAP.md (e.g., roadmap creation, milestone tracking), integrating them into a cohesive user flow. This builds on Phase 1's stability to deliver value without introducing new architectural debt.
+
+- **Key Activities**:
+  - Implement roadmap and milestone management: Add CRUD operations, dependency tracking, and UI for creation/editing (building on standardized API and state patterns).
+  - Integrate GitHub for activity signals: Add basic API integration for pull requests/issues as signals, with error handling.
+  - Enhance dashboard: Replace mock data with real roadmap/milestone stats and dynamic activity feeds.
+  - Add export functionality: Implement basic export (e.g., JSON/CSV) for roadmaps and milestones.
+  - Improve settings: Make it functional (e.g., theme toggles, user preferences) beyond UI-only.
+
+- **How This Helps Alignment, Sequencing, and Parallel Work**:
+  - **Alignment**: Uses Phase 1 standards (e.g., consistent Pinia stores for roadmaps), ensuring features integrate seamlessly.
+  - **Sequencing**: Depends on Phase 1 (e.g., unified API for backend calls), and sequences features by dependency (e.g., roadmap CRUD before export).
+  - **Parallel Work**: Separate teams can handle frontend UI (e.g., milestone views) and backend integration (e.g., GitHub API), with shared interfaces defined in Phase 1.
+
+- **Success Criteria**: All v0.2.0 features from ROADMAP.md are implemented, tested, and integrated; dashboard shows real data; basic export works.
+
+#### Phase 3: Enhancement and Scaling (3-6 months, Focus: Polish and Growth)
+**Purpose**: Add advanced features and polish for broader adoption, while preparing for scaling (e.g., collaboration). This phase assumes core functionality is stable and focuses on user experience and extensibility.
+
+- **Key Activities**:
+  - Add real-time collaboration: Implement basic shared editing (e.g., via WebSockets or polling) for roadmaps.
+  - Enhance filtering/search: Add advanced queries for todos, roadmaps, and milestones.
+  - Implement custom themes and mobile responsiveness: Build on UI decisions from Phase 1.
+  - Plan for scaling: Add performance optimizations (e.g., lazy loading) and consider backend architecture (e.g., if self-hosted or cloud).
+
+- **How This Helps Alignment, Sequencing, and Parallel Work**:
+  - **Alignment**: Builds on prior phases' patterns, ensuring enhancements don't introduce inconsistencies.
+  - **Sequencing**: Deferred until core features are complete, allowing focus on stability first.
+  - **Parallel Work**: UI polish (e.g., themes) can run alongside backend scaling work.
+
+- **Success Criteria**: Application feels production-ready; collaboration and search work reliably; performance benchmarks met.
+
+### Key Uncertainties, Dependencies, and Decisions
+
+- **Backend/API Availability**: The app assumes a backend (e.g., `/api` endpoints), but none is implemented. Decision needed: Build a mock/full backend, integrate with an existing service, or keep frontend-only with local storage? This affects Phases 2+.
+- **UI Library Choice**: Mixed Element Plus/Tailwind usage. Decision: Standardize on one (e.g., Tailwind for flexibility) or keep hybrid? Impacts Phase 1 and UI work.
+- **Contributor Capacity**: Assumes 1-2 part-time contributors; if fewer, phases may extend or simplify (e.g., skip advanced features).
+- **Scope Creep**: ROADMAP.md lists many features; prioritize based on user feedback to avoid overcommitting.
+- **Testing and CI/CD**: No CI/CD mentioned; decide on setup (e.g., GitHub Actions) to automate validation.
+
+### What Is Intentionally Out of Scope or Deferred
+
+- Specific feature implementations (e.g., exact GitHub integration details) or new features not in ROADMAP.md.
+- Unlimited resources: No assumptions about hiring, full-time teams, or external tools beyond current stack.
+- Final commitments: This roadmap is adaptable; revisit after each phase based on feedback, bugs, or changing priorities.
+- Non-frontend concerns: Backend development, deployment, or security audits are deferred unless they block progress.
+
+This structure provides a clear path forward while respecting the project's current state. I recommend starting with Phase 1 to build momentum and reduce friction for contributors. If you'd like to refine this or dive into specific phase details, let me know!

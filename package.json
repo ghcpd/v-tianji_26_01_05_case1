@@ -1,0 +1,35 @@
+{
+  "name": "roadmap-milestone-tracker",
+  "version": "0.1.0",
+  "description": "Roadmap and milestone tracking application",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.5",
+    "pinia": "^2.1.7",
+    "element-plus": "^2.4.3",
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.6.0",
+    "date-fns": "^2.30.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.4.1",
+    "vite": "^5.0.0",
+    "typescript": "^5.2.2",
+    "vue-tsc": "^1.8.22",
+    "tailwindcss": "^3.3.5",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "vitest": "^1.0.0",
+    "@vue/test-utils": "^2.4.2",
+    "jsdom": "^23.0.1"
+  }
+}

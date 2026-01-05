@@ -1,0 +1,25 @@
+Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.

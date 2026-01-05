@@ -1,0 +1,125 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: ## Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation ✅
+
+Finding — short and specific  
+- The app is in a good place: small, working, with tests (todo.test.ts), Tailwind, and Vitest — a solid foundation for iterative improvement.  
+- Risk: implementation patterns and priorities are inconsistent (state in state.ts, services in `services/api.ts`, mixed assumptions in `store/user.ts`), which slows contributors and increases PR friction.
+
+---
+
+## Why a roadmap is useful right now 💡
+- Aligns contributors on *why* we work on things (avoid feature scatter) and *what* to prioritize next given limited people/time.  
+- Provides lightweight sequencing so lateral work (tests, infra, small UX) can be done in parallel without blocking each other.  
+- Reduces wasted effort by surfacing uncertain decisions (API contract, acceptance criteria) early.
+
+---
+
+## High-level milestone plan (3 phases) — purpose-driven, actionable, limited-scope
+
+### Milestone A — Stabilize & Align (2–4 weeks, 1–2 contributors) ⚙️
+Purpose: Stop new technical debt growth and create shared conventions.
+- Outcomes:
+  - Clear contributor conventions (PR size, test requirements, branching).
+  - CI reliably green for main workflows (unit tests, lint, typecheck).
+  - Small, high-value bug backlog reduced.
+- Success criteria (exit): CI pass rate ≥ 95% on main branch, PR lead time < 24–48h for small fixes, ROADMAP.md + Milestone issues created.
+- Parallelizable work: fix small bugs, add tests, write PR checklist, add labels.
+- Key dependencies/decisions: agree minimum CI checks, test-coverage floor (e.g., 60% for critical modules).
+- Why first: removes blockers that slow every future change.
+
+### Milestone B — Developer DX & Core UX (3–6 weeks, 1–3 contributors) 🔧
+Purpose: Make the repository fast to change and the UX consistent for users.
+- Outcomes:
+  - Consistent state and service patterns (thin module boundaries, typed API contract).
+  - Core UX polished: add/complete/delete flows robust and accessible.
+  - Developer experience improvements: local dev script, story-like examples or small demo pages.
+- Success criteria: major flows pass end-to-end tests, new contributor can run app & tests in <10 minutes.
+- Parallelizable work: one engineer on refactor (state/services), another on UX/QA, third on docs/tests.
+- Dependencies: decisions on API shape (stable interfaces in `services/api.ts`) and acceptable refactor scope.
+- Why second: with stability in place, changes are lower risk and easier to review.
+
+### Milestone C — Observability, Policies & Small-scale Growth (3–5 weeks, 1–2 contributors) 📈
+Purpose: Enable safe iteration and plan for measurable improvement.
+- Outcomes:
+  - Lightweight observability: metrics or simple logging for key flows (add/delete latency, errors).
+  - Roadmap for features prioritized by user value; backlog grooming process.
+  - Contribution playbook and milestone owners assigned.
+- Success criteria: measurable signals for key flows, regular cadence of milestone planning (biweekly), documented backlog priorities.
+- Parallelizable work: monitoring + backlog refinement + small performance fixes.
+- Dependencies: product prioritization and where to measure (local vs. remote API).
+
+---
+
+## How these milestones improve coordination and throughput
+- Sequencing reduces rework: stabilize → refactor confidently → measure & grow.  
+- Clear owners + success criteria let multiple contributors work in parallel without stepping on each other (e.g., infra + UX + tests).  
+- Milestone-based PRs and labels enable triage and predictability (small PRs go into current sprint; larger refactors gated by milestone B).
+
+---
+
+## Key uncertainties & decisions to resolve (must happen early) ⚠️
+- Product priority: Is reliability, speed-to-market, or UX the top priority? (owner: PM or repo lead)  
+- API contract stability: do we control the backend or must adapt to external changes? (`services/api.ts`)  
+- Acceptable refactor scope: incremental vs. big-bang (risk tradeoffs & rollback plan required).  
+- Resource constraints: available contributors / allowed weekly capacity.
+
+---
+
+## Dependencies & risks
+- External API changes (high risk) — mitigate with contract tests and feature flags.  
+- CI reliability and dev-machine onboarding time — blocks velocity until resolved.  
+- Unclear acceptance criteria for UX — leads to rework.
+
+---
+
+## Intentionally out of scope (for now) 🚫
+- Large platform shifts (Next.js migration, mobile-native apps).  
+- Real-time collaboration or cross-device sync.  
+- Heavy analytics/marketing integrations.  
+- Full redesign or large new feature sets that require >1 quarter of effort.
+
+---
+
+## Lightweight governance to adopt (minimal overhead) 🔧
+- Add a `Milestone` issue per phase + 3–5 small issues each.  
+- PR checklist: tests for behavior, changelog entry, link to milestone issue.  
+- Labels: `milestone:A-stabilize`, `needs-decision`, `good-first-pr`, `blocking`.  
+- RFC template for design/API decisions (1–2 page max).  
+- Weekly 30-min sync + asynchronous triage via issue comments.  
+- Definition of Done (DoD): tests, types, docs updated, CI green, one approving review.
+
+---
+
+## Immediate next steps (can be done today) ▶️
+1. Create the three GitHub milestones and add the top 5 issues to **Milestone A** (owner: repo maintainer — ETA 2 days).  
+2. Add/agree a one-page RFC for the API contract and CI checks (owner: engineer owning `services/api.ts` — ETA 1 week).  
+3. Apply quick wins: add PR checklist, labels, and update ROADMAP.md with this plan (owner: any contributor — ETA 48–72 hours).
+
+---
+
+> If you want, I can convert this plan into ready-to-open GitHub issues + a ROADMAP.md update and propose text for the RFC and PR checklist. Which immediate action should I create for you?

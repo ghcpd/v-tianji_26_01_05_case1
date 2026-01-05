@@ -1,0 +1,99 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: I'll review the project's current state to understand its evolution and then propose a roadmap. Let me gather key context first. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/final_prompt.txt)
+
+Now let me examine the source code structure to understand the actual patterns and dependencies: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/App.vue)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/main.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/store/user.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/modules/todo/state.ts#1-1), lines 1 to 50
+
+Let me check the services and router to understand API patterns: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/services/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/services/fetchService.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/src/router/index.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/CONTRIBUTING.md)
+
+Perfect. Now I have a comprehensive view of the project. Let me create a well-structured roadmap document that addresses the requirements. 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_05_case1/ROADMAP_AND_MILESTONES.md)
+
+Perfect. I've created a comprehensive roadmap document that addresses your requirements. Here's a summary of what the analysis reveals:
+
+## **Key Findings**
+
+### **Why This Project Needs a Roadmap Now**
+The application is **functionally working but showing organic growth patterns**: mixed state management (Pinia + Vue reactive), dual HTTP clients (axios + fetch), blended UI libraries (Element Plus + Tailwind), and unclear architectural conventions. Without a roadmap, contributors risk duplicating effort or introducing conflicting patterns.
+
+### **3-Phase Milestone Structure**
+
+**Phase 1: Foundation Alignment (Weeks 1–3)**
+- Consolidate all state to Pinia; unify HTTP layer; establish UI design boundaries
+- Blocks nothing but unblocks everything downstream
+- Prevents technical debt from compounding into features
+
+**Phase 2: Feature Completion (Weeks 4–7)**
+- Build Roadmap and Milestone modules using stabilized patterns
+- Includes GitHub integration and export functionality from v0.2.0
+- Enables parallel work: contributors can own different modules independently
+
+**Phase 3: Scale & Sustainability (Weeks 8+)**
+- Performance caching, accessibility, mobile polish, CI/CD, and contributor onboarding
+- Not blocking; prioritize 2–3 high-ROI items
+- Defers real-time collaboration (too complex; revisit later)
+
+### **How This Aligns Contributors**
+- **Reduces decision fatigue**: "Use Pinia or reactive?" has one answer after Phase 1
+- **Enables parallelization**: Phase 2 modules can be owned by different people
+- **Creates measurable progress**: Each phase has clear success criteria
+- **Provides predictability**: Users and contributors see what's coming
+
+### **Critical Uncertainties to Resolve**
+1. Is the backend API designed?
+2. Is GitHub integration a must-have or nice-to-have?
+3. How complex should milestone dependencies be? (linear vs. DAG)
+4. Team size and external deadlines?
+
+The document is saved as ROADMAP_AND_MILESTONES.md and provides detailed sequencing, resource estimates, and review checkpoints for each phase.
+
+Made changes.

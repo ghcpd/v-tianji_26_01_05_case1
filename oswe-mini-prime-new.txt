@@ -1,0 +1,114 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+- Explain why a roadmap or milestones are useful *at this point in the project’s evolution*
+- Organize future work into 2–3 phases or milestones, each with a clear purpose
+- Describe how these milestones help contributors align, sequence work, or work in parallel
+- Call out key uncertainties, dependencies, or decisions that need to be resolved
+- Clarify what is intentionally out of scope or deferred for now
+
+Constraints:
+- Do not assume unlimited time or contributors
+- Treat the roadmap as a guiding tool, not a fixed or final commitment
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Proceeding to create a short TODO plan to track the roadmap work and mark the next actionable step in-progress.
+
+Created 5 todos
+
+Perfect! The initial todo list is recorded. Next: I’ll present a concise, 3‑phase roadmap with purpose, alignment benefits, key dependencies, and what's out of scope.
+
+User: continue
+
+GitHub Copilot: Proceeding to present a concise, 3‑phase roadmap with clear purposes, alignment guidance, key dependencies, and what's deferred.## Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation ✅
+
+### Why a roadmap matters now
+- The codebase is functional but has accumulated **inconsistent patterns, priorities, and assumptions** across contributors; a roadmap creates shared context so fixes and improvements are coherent instead of piecemeal.  
+- A lightweight milestone structure reduces friction: it helps prioritize limited contributor time, sequence work to unblock others, and enable safe parallel contributions with clear acceptance criteria.
+
+---
+
+## Proposed milestone structure (3 phases)
+
+### Phase 1 — Stabilize & Align (Purpose: reduce friction; make the repo predictable) 🔧
+- **Goal:** Establish minimum quality, triage conventions, and contribution scaffolding so contributors can work quickly and confidently.
+- **Core outcomes (acceptance criteria):**
+  - Passing CI for all PRs (tests + lint), minimal flakiness
+  - Updated CONTRIBUTING.md + PR template + issue templates
+  - Labels and a `milestone/phase-1` tag created; top ~10 issues triaged and assigned
+  - Quick wins: flake fixes, failing tests fixed, and a short “how we structure state/components” doc
+- **How contributors can work in parallel:** Split work into small tickets (docs, CI fixes, tests, minor refactors). Each ticket is independently reviewable and non-breaking.
+- **Estimated effort:** 2–4 weeks (with 1–3 contributors)
+
+### Phase 2 — Pattern & UX Consistency (Purpose: reduce future friction and enable larger feature work) 🎨🔧
+- **Goal:** Align implementation patterns (state, components, styles) and remove recurring sources of merge friction.
+- **Core outcomes (acceptance criteria):**
+  - A short component guideline (naming, composition, props conventions) and a small shared component set
+  - A clear state-management guideline and a migration plan for the Todo module (`modules/todo/state.ts`) if needed
+  - Accessibility baseline and a small set of regression tests (unit + basic e2e)
+  - A backlog of refactor tasks split into safe, incremental PRs
+- **Parallelization:** Workstreams (component library, state migration, accessibility/tests) can run concurrently with one owner each; cross-cutting proposals reviewed in a short design RFC thread.
+- **Estimated effort:** 3–8 weeks (staggered, depending on migration scope)
+
+### Phase 3 — Feature Delivery & Scalable Process (Purpose: deliver value confidently) 🚀
+- **Goal:** Use the now-aligned codebase to deliver prioritized features and stabilize release practices.
+- **Core outcomes (acceptance criteria):**
+  - A release checklist + milestone board tracking feature readiness
+  - Feature PRs with clear scoped acceptance criteria and performance/accessibility checks
+  - Monitoring/telemetry (basic) and a post-release review template
+- **Parallelization:** Feature teams can operate in parallel with defined interfaces (component contracts + state APIs) to reduce conflicts.
+- **Estimated effort:** Ongoing; features delivered in small iterations (1–2 week sprints/PR batches)
+
+---
+
+## How these milestones help contributors align and sequence work
+- **Shared priorities:** Each phase has measurable acceptance criteria so contributors can pick high-impact, bounded tickets.
+- **Reduced merge conflicts:** Phase 1 & 2 reduce structural churn so Phase 3 feature work can happen in parallel with fewer reworks.
+- **Clear ownership:** Milestones encourage assigning owners and short RFCs for cross-cutting decisions, preventing bikeshedding.
+- **Easier onboarding:** Docs + templates shorten ramp-up time for new contributors and reduce review cycles.
+
+---
+
+## Key uncertainties, dependencies, and decisions to resolve ⚠️
+- **State-management choice & migration cost:** Do we standardize on the current approach or adopt a different library/pattern? Decision affects refactor scope and timeline.
+- **Design system vs ad-hoc styles:** Tailwind is present — do we formalize design tokens / shared components now? This influences refactor effort in Phase 2.
+- **CI & test infra capacity:** If CI is slow/flaky, it becomes a gating issue—Phase 1 must prioritize this or risk slowing all work.
+- **Contributor bandwidth & ownership:** With few contributors, break tasks smaller and designate milestone owners to avoid stalled efforts.
+- **Backward compatibility:** Any plan that changes public component APIs needs a migration window or deprecation plan.
+
+---
+
+## Intentionally out of scope (deferred for now)
+- Large framework rewrites (complete swap of major frameworks or abandoning Vite)  
+- New big features that require backend changes (real-time sync, auth systems) unless they are explicitly prioritized as business-critical  
+- Unbounded “clean slate” refactors — prefer incremental, verifiable refactors instead
+
+---
+
+## Practical next steps (recommended, small & concrete) ✅
+1. Create milestone boards for Phase 1–3 and pick a single owner per milestone.  
+2. Triage and label the top ~10 issues into Phase 1; add clear acceptance criteria.  
+3. Fix CI flakiness and add a PR template and a short CONTRIBUTING checklist (first deliverable).  
+4. Run a 30–60 minute kickoff to align owners on definitions of “done” for Phase 1.
+
+---
+
+> Tip: Keep milestones light and review them every 2–4 weeks — treat them as guiding commitments, not rigid deadlines. This keeps priorities visible while staying realistic about limited contributor time. 💡
+
+If you’d like, I can:
+- Draft the Phase 1 checklist and acceptance criteria as issue templates, or
+- Triage the top 10 candidate issues from the backlog and propose assignments.
+
+Which would you prefer next?
